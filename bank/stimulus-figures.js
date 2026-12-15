@@ -1,4 +1,4 @@
-/* JHS LS3 Mathematics stimuli v4.1.1. Original classroom facsimiles, never live messages.
+/* JHS LS3 Mathematics stimuli v4.1.3. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls3MathFigures = (() => {
   const figures=new Map();
