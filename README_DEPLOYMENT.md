@@ -1,11 +1,16 @@
 # JHS ALS A&E Reviewer LS 3 - Mathematics
 
-## Deploy to GitHub Pages
-1. Make a NEW repository such as `alskwela-ls3-mathematics-reviewer-jhs`.
-2. Extract this ZIP and upload **all six files** at the root of the repository (`index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `.nojekyll`). Do not upload the ZIP itself.
-3. Settings → Pages → Deploy from a branch → main → /(root).
-4. In ALSKwela (Glide), add a card or button using Open Link to the HTTPS GitHub Pages address.
-5. On Android, open the link directly in Chrome while online. Check "Offline files saved successfully", install/add to Home Screen, then test in Airplane Mode.
+## Illustrated reviewer v4.1.1
+
+Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Mathematics reviewer v4.1.1** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
+
+This release checks for app updates on launch and reconnect. Use **Check for updates** on the home screen to check manually. If **Reload reviewer** appears, select it to open the installed update. During a quiz, finish or use **Save & exit** first. The separate question-bank button checks for additional sets.
+
+For future app releases, use a fresh cache name in sw.js and keep VERSION, the index.html appVersion and display labels, the version header in bank/stimulus-figures.js, report-v3-check.json and verify-update-v3.html in sync. The worker checks both the page and illustration versions before replacing the offline copy. Test an upgrade with saved progress and reopen offline before rollout.
+
+## Publish after approval
+
+Use the existing alskwela-ls3-mathematics-reviewer-jhs repository on main. Keep the Pages path, manifest and bank folder intact. Run python tools/validate_bank.py and test an offline trial before release.
 
 ## Identity
 - Installed name: JHS ALS A&E Reviewer LS 3 - Mathematics
@@ -23,6 +28,6 @@
 ## Quality and limitations
 - This is an independent practice bank, **not an official BEA examination or verified forecast of 2027 questions**.
 - Provisional difficulty labels. Review each mathematical expression, option, calculation and context before actual learner rollout, then pilot and do item analysis.
-- Questions assessing graphs have descriptive textual representations. For later versions, embed accessible static graphs where they add real assessment value.
+- Graphs and diagrams use bank/stimulus-figures.js in practice, review, print and study PDFs. The original situations provide the text fallback.
 - File URL / standalone HTML is a backup, not a PWA install; publish over HTTPS for service-worker caching.
 - App updates: change version in `sw.js` and `index.html` together to refresh cached content.
