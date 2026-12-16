@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "app_id": "JHS_LS3_Mathematics",
-  "bank_version": "1.0.2",
+  "bank_version": "1.0.3",
   "trial_size": 40,
   "foundation_count": 120,
-  "foundation_sha256": "f4bd908370ee512832690925f70fb8e3f3db41474798f81fe6246e1f252bd0af",
+  "foundation_sha256": "a5a0f5db02c9dfeda14a15dd20d9f620de2f8156831c36a92e25f09e8ea70547",
   "foundation_sets": [
     "A",
     "B",

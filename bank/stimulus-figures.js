@@ -1,4 +1,4 @@
-/* JHS LS3 Mathematics stimuli v4.1.3. Original classroom facsimiles, never live messages.
+/* JHS LS3 Mathematics stimuli v4.1.4. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls3MathFigures = (() => {
   const figures=new Map();
@@ -444,3 +444,44 @@ globalThis.ls3MathFigures = (() => {
   table(120,'Coin experiment',['Outcome','Count'],[['Heads','17'],['Tails','13']],'Total tosses: 30.');
   return figures;
 })();
+
+// Retain the illustration (or text-only stimulus) used by pre-update snapshots.
+((figures)=>{
+  function register(id,height,stimulus,description,draw){
+    const old=figures.get(id);
+    figures.set(id,{width:320,height,description,previous:{stimulus,figure:old},draw:g=>draw(g,old)});
+  }
+  // Each option names a fixed panel so shuffling does not move a plotted line.
+  function drawGraphs(g,lines){
+    const line=(x,y,u,v,stroke,weight=2)=>g.path([[x,y],[u,v]],{stroke,weight});
+    lines.forEach(([slope,b],i)=>{
+      const x=80+160*(i%2), y=113+151*Math.floor(i/2);
+      g.box(x-74,y-75,148,148,'#ffffff');
+      g.label('Graph '+(i+1),x-63,y-59,13,true,'#153456');
+      for(let j=-5;j<=5;j++){
+        const color=j===0?'#253f54':'#c4d4dd';
+        line(x+10*j,y-50,x+10*j,y+50,color);
+        line(x-50,y+10*j,x+50,y+10*j,color);
+      }
+      for(const [t,dx,dy,size] of [['x',54,4,12],['y',4,-54,12],['0',-10,12,10],['5',46,13,11],['5',-10,-40,11],['−5',-17,62,11]])
+        g.label(t,x+dx,y+dy,size,false,'#153456');
+      line(x+10*(-5-b)/slope,y+50,x+10*(5-b)/slope,y-50,'#b44019',3);
+      for(const u of [0,1]){
+        const v=slope*u+b;
+        g.path(Array.from({length:24},(_,k)=>[x+10*u+3.2*Math.cos(k*Math.PI/12),y-10*v+3.2*Math.sin(k*Math.PI/12)]),{closed:true,fill:'#073f56'});
+      }
+    });
+  }
+  register('LS3-JHS-054',345,"A straight line has slope 3 and y-intercept −2.","Four lines are shown. Graph 1 passes through (0, 2) and (1, 5). Graph 2 passes through (0, −2) and (1, −5). Graph 3 passes through (0, −2) and (1, 1). Graph 4 passes through (0, 2) and (1, −1).",(g)=>{
+    g.box(0,0,320,345,"#eff6fa");
+    g.box(0,0,320,32,"#153456");
+    g.label("Each grid square is 1 unit",10,22,15,true,"#ffffff");
+    drawGraphs(g,[[3,2],[-3,-2],[3,-2],[-3,2]]);
+  });
+  register('LS3-JHS-105',345,"A line passes through (1, 4) and (3, 8).","Four lines are shown. Graph 1 passes through (0, −2) and (1, 0). Graph 2 passes through (0, 2) and (1, 4). Graph 3 passes through (0, 2) and (1, 0). Graph 4 passes through (0, −2) and (1, −4).",(g)=>{
+    g.box(0,0,320,345,"#eff6fa");
+    g.box(0,0,320,32,"#153456");
+    g.label("Each grid square is 1 unit",10,22,15,true,"#ffffff");
+    drawGraphs(g,[[2,-2],[2,2],[-2,2],[-2,-2]]);
+  });
+})(globalThis.ls3MathFigures);
