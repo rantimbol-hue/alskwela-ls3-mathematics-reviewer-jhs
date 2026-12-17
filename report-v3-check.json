@@ -1,10 +1,10 @@
 {
   "app": "JHS_LS3_Mathematics",
-  "version": "4.1.4",
-  "build": "jhs-ls3-mathematics-illustrated-v4-1-4",
+  "version": "4.2.0",
+  "build": "jhs-ls3-mathematics-illustrated-v4-2-0",
   "report_type": "Three sections; score, start and finish times, elapsed duration; missed-answer LC hints",
   "banner": "home update control and footer verification",
-  "question_bank": "1.0.3 · approved curriculum alignment for LS3-JHS-040, LS3-JHS-027, LS3-JHS-009, LS3-JHS-054, LS3-JHS-105, LS3-JHS-077, LS3-JHS-109",
+  "question_bank": "1.1.0 · Sets A–D · 160 questions · 40 per trial",
   "footer_branding": "Developed by Ralph Anthony Timbol",
   "time_zone": "Asia/Manila (PHT)",
   "duration_definition": "Wall-clock elapsed time, including breaks"

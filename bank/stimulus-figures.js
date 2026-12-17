@@ -1,4 +1,4 @@
-/* JHS LS3 Mathematics stimuli v4.1.4. Original classroom facsimiles, never live messages.
+/* JHS LS3 Mathematics stimuli v4.2.0. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls3MathFigures = (() => {
   const figures=new Map();
@@ -485,3 +485,103 @@ globalThis.ls3MathFigures = (() => {
     drawGraphs(g,[[2,-2],[2,2],[-2,2],[-2,-2]]);
   });
 })(globalThis.ls3MathFigures);
+
+// Set D • Original math diagrams and simulated records for offline practice.
+(function(){
+ const ink='#143653',teal='#087263',sky='#eaf4fa',white='#ffffff',mint='#d4f0e6',gold='#ffd36c',rust='#903f28'
+ const figures=globalThis.ls3MathFigures
+ function add(n,height,title,paint){
+  figures.set('LS3-JHS-'+n,{width:320,height,description:descriptions[n],draw(g){
+   const B=(x,y,w,h,c=white)=>g.box(x,y,w,h,c)
+   const T=(text,x,y,z=15,b=false,c=ink)=>g.label(text,x,y,z,b,c)
+   const F=(points,fill)=>g.path(points,{fill,closed:true})
+   B(0,0,320,height,sky);B(0,0,320,34,ink);T(title,12,23,16,true,white)
+   paint(B,T,F)
+  }})
+ }
+ const descriptions={
+  "134": "Four graphs use one unit per grid square. Graph 1 passes through (0, 1) and (1, 3), 2 through (0, −1) and (1, −3), 3 through (0, 1) and (1, −1), 4 through (0, −1) and (1, 1).",
+  "137": "A straight line passes through P(−2, 4) and Q(4, 1).",
+  "140": "A triangular sail and its model have corresponding lengths in centimeters. The bases measure 20 and 5, the upright sides 48 and 12, and the sloping sides 52 and 13, respectively.",
+  "143": "A right triangular brace has vertical side 12 cm, horizontal side 5 cm and sloping side 13 cm. Angle P is between the horizontal and sloping sides.",
+  "144": "A straight sight line from ground point A to the top of a vertical mast makes a 35° angle with level ground. A is 20 m from the base. Use tan 35° ≈ 0.70.",
+  "145": "A, B and C lie on a circle. The arc AB that does not contain C measures 136°.",
+  "147": "A triangular plot has corners A(−2, 1), B(4, 1) and C(1, 5). Each grid square is one unit on each side.",
+  "150": "Books borrowed per learner and frequency in learners are 0 books, 3 learners; 1 book, 8 learners; 2 books, 6 learners; 3 books, 2 learners.",
+  "151": "A post says “Orders tripled!” Its bars start at 30 orders. Week 1 ends at 40 and Week 2 at 60.",
+  "159": "Right triangle RST has a right angle at S. RS is 8 cm, ST is 15 cm and RT is 17 cm."
+}
+
+
+
+ const line=(F,x,y,u,v,c=ink,w=2)=>{const d=Math.hypot(u-x,v-y),a=w*(y-v)/(2*d),b=w*(u-x)/(2*d);F([[x+a,y+b],[u+a,v+b],[u-a,v-b],[x-a,y-b]],c)}
+ const circle=(F,x,y,r,c=ink)=>F(Array.from({length:64},(_,i)=>[x+r*Math.cos(i*Math.PI/32),y+r*Math.sin(i*Math.PI/32)]),c)
+ function grid(B,T,x,y,k,l,r,b,t,offset=k===24?6:-13){
+ B(x-k*l,y-k*t,(l+r)*k,(b+t)*k)
+ for(let j=-l;j<=r;j++)B(x+j*k-.6,y-k*t,j?1:2,(t+b)*k,j?'#bacbd6':ink)
+ for(let j=-b;j<=t;j++)B(x-k*l,y-j*k-.6,(l+r)*k,j?1:2,j?'#bacbd6':ink)
+ T('x',x+k*r+4,y+5,13,true);T('y',x+offset,y-k*t+13,13,true)
+ }
+ add(134,342,'One square = 1 unit on each axis',(B,T,F)=>{
+ for(let i=0;i<4;i++){
+ let x=80+160*(i%2),y=121+150*Math.floor(i/2),m=[2,-2,-2,2][i],b=[1,-1,1,-1][i]
+ grid(B,T,x,y,14,4,4,4,4,m>0?-13:5)
+ T('Graph '+(i+1),x-30,y-65,14,true)
+ line(F,x+14*(-4-b)/m,y+56,x+14*(4-b)/m,y-56,teal,3)
+ for(let j=0;j<=1;j++)circle(F,x+14*j,y-14*(m*j+b),4)
+ }
+ })
+ add(137,233,'Line through P and Q',(B,T,F)=>{
+ grid(B,T,132,185,24,4,6,1,5)
+ line(F,36,65,276,185,teal,3)
+ circle(F,84,89,4);circle(F,228,161,4)
+ B(77,57,76,23);T('P (−2, 4)',81,74,15,true)
+ B(209,129,66,23);T('Q (4, 1)',214,146,15,true)
+ })
+ function table(B,T,rows,x){
+ rows.forEach((r,i)=>r.forEach((v,j)=>{B(x[j],43+i*33,x[j+1]-x[j]-2,31,i?white:mint);T(v,x[j]+8,64+i*33,15,!i)}))
+ }
+ add(140,182,'Corresponding lengths in cm',(B,T)=>{
+ table(B,T,[['Side','Sail','Model'],['Base','20','5'],['Upright','48','12'],['Sloping','52','13']],[9,141,220,313])
+ })
+ add(143,257,'Triangular brace',(B,T,F)=>{
+ const a=120,b=192,y=224.8
+ F([[a,y],[b,y],[b,52]],ink);F([[a+4,y-2],[b-2,y-2],[b-2,62]],white)
+ B(b-14,y-14,14,2,ink);B(b-14,y-14,2,14,ink)
+ T('P',101,230,17,true);T('5 cm',136,245);T('12 cm',204,144);T('13 cm',89,130)
+ })
+ add(144,253,'Sight line to the top of a mast',(B,T,F)=>{
+ F([[45,188],[239,188],[239,52]],white);line(F,45,188,239,52,teal,3)
+ B(26,187,246,3,ink);B(237,50,4,139,ink);B(224,174,15,2,ink);B(224,174,2,14,ink)
+ T('Mast',247,116,15,true);T('A',33,207,16,true);T('20 m',128,210,16,true)
+ T('35°',102,171,16,true);T('Use tan 35° ≈ 0.70',88,238,16,true)
+ })
+ add(145,244,'Points on a circle',(B,T,F)=>{
+ const x=160,y=133,r=77,a=r*Math.sin(68*Math.PI/180),b=r*Math.cos(68*Math.PI/180)
+ circle(F,x,y,r+1);circle(F,x,y,r-1,white)
+ for(let k of [-1,1]){line(F,x,y-r,x+k*a,y+b,teal,3);circle(F,x+k*a,y+b,4);T(k<0?'A':'B',x+k*(a+12)-5,y+b+8,16,true)}
+ circle(F,x,y-r,4);T('C',154,49,15,true);T('Arc AB = 136°',108,233,15,true)
+ })
+ add(147,235,'Plot map • One unit per square',(B,T,F)=>{
+ grid(B,T,133,192,23,4,6,1,6)
+ const pts=[[87,169],[225,169],[156,77]]
+ pts.forEach(([x,y],i)=>{line(F,x,y,...pts[(i+1)%3],teal,2);circle(F,x,y,4)})
+ T('A',71,175,16,true);T('B',233,175,16,true);T('C',166,74,16,true)
+ T('0',117,208,13);T('1',152,208,13);T('1',119,164,13)
+ })
+ add(150,216,'Library borrowing record',(B,T)=>table(B,T,[['Books per learner','Learners'],['0','3'],['1','8'],['2','6'],['3','2']],[11,189,311]))
+ add(151,233,'Posted claim • “Orders tripled!”',(B,T)=>{
+ T('Orders',9,55,14,true)
+ for(let j=0;j<4;j++){T(String(30+10*j),26,191-j*40,15);B(50,185-j*40,249,1,ink)}
+ B(50,65,2,121,ink)
+ B(80,145,68,40,teal);B(201,65,68,120,teal);T('40',104,136,15,true);T('60',225,57,15,true)
+ T('Week 1',87,209,15,true);T('Week 2',208,209,15,true)
+ })
+ add(159,210,'Right triangle RST',(B,T,F)=>{
+ F([[53,169],[263,169],[53,57]],white)
+ line(F,53,169,263,169);line(F,53,169,53,57);line(F,53,57,263,169)
+ B(53,156,14,2,ink);B(65,156,2,13,ink)
+ T('R',34,57,16,true);T('S',34,176,16,true);T('T',271,175,16,true)
+ T('15 cm',126,191);T('8 cm',9,118);T('17 cm',160,100)
+ })
+})();

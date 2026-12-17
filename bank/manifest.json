@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "app_id": "JHS_LS3_Mathematics",
-  "bank_version": "1.0.3",
+  "bank_version": "1.1.0",
   "trial_size": 40,
   "foundation_count": 120,
   "foundation_sha256": "a5a0f5db02c9dfeda14a15dd20d9f620de2f8156831c36a92e25f09e8ea70547",
@@ -12,6 +12,12 @@
   ],
   "curriculum_reference": "DepEd 2026 Revised ALS CG",
   "new_guideline_sources": [],
-  "sets": [],
+  "sets": [
+    {
+      "id": "D",
+      "file": "bank/sets/set_D_v1.json",
+      "version": "1.0"
+    }
+  ],
   "description": "Append only new sets here. Existing foundation A-C is locked."
 }
